@@ -48,9 +48,9 @@ A hardened, multi-arch **phpMyAdmin** container image on **Debian 13 (`trixie`)*
 | Base OS | `Debian 13.8 (trixie)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 195.6 MB, arm64: 595.0 MB` |
-| Last verified build (UTC) | `2026-11-28` |
-| Published multi-arch digest | `dgcosenza/phpmyadmin@sha256:147e83fb1f158a982bee94390457254bc0ccb72c68c1ca9a43e3dd301fb761e0` |
-| GHCR mirror | `ghcr.io/dgcosenza/phpmyadmin@sha256:147e83fb1f158a982bee94390457254bc0ccb72c68c1ca9a43e3dd301fb761e0` |
+| Last verified build (UTC) | `2026-11-29` |
+| Published multi-arch digest | `dgcosenza/phpmyadmin@sha256:75f9b10d35d6504a5441a5b441e5b7c1d4cf0552fe4f1f46640b6232594b2c4d` |
+| GHCR mirror | `ghcr.io/dgcosenza/phpmyadmin@sha256:75f9b10d35d6504a5441a5b441e5b7c1d4cf0552fe4f1f46640b6232594b2c4d` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (48 upstream-unfixed) |
 
