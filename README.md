@@ -23,7 +23,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/dgcosenza/phpmyadmin-docker?logo=github)](https://github.com/dgcosenza/phpmyadmin-docker/commits/main)
 [![Docker Pulls](https://img.shields.io/docker/pulls/dgcosenza/phpmyadmin?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/phpmyadmin)
 [![Docker Image Size](https://img.shields.io/docker/image-size/dgcosenza/phpmyadmin/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/phpmyadmin)
-[![Registries: Docker Hub + GHCR](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/phpmyadmin-docker/pkgs/container/phpmyadmin)
+[![Registries: Docker Hub + GHCR + GitLab](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR%20%2B%20GitLab-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/phpmyadmin-docker/pkgs/container/phpmyadmin)
 [![Packaging License: MIT](https://img.shields.io/badge/packaging-MIT-blue?logo=opensourceinitiative&logoColor=white)](https://github.com/dgcosenza/phpmyadmin-docker/blob/main/LICENSE)
 [![Upstream License](https://img.shields.io/badge/upstream-GPL--2.0--only-green?logo=opensourceinitiative&logoColor=white)](https://github.com/phpmyadmin/phpmyadmin/blob/master/LICENSE)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/phpmyadmin-docker?logo=github)](https://github.com/dgcosenza/phpmyadmin-docker/issues)
@@ -33,6 +33,7 @@ A hardened, multi-arch **phpMyAdmin** container image on **Debian 13 (`trixie`)*
 
 - **Docker Hub:** [`dgcosenza/phpmyadmin`](https://hub.docker.com/r/dgcosenza/phpmyadmin)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/phpmyadmin`](https://github.com/dgcosenza/phpmyadmin-docker/pkgs/container/phpmyadmin) (identical signed multi-arch digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/phpmyadmin`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
 - **Source Repository:** [`dgcosenza/phpmyadmin-docker`](https://github.com/dgcosenza/phpmyadmin-docker)
 - **Upstream Application:** [`phpmyadmin/phpmyadmin`](https://github.com/phpmyadmin/phpmyadmin) (`GPL-2.0-only`)
 
@@ -51,6 +52,7 @@ A hardened, multi-arch **phpMyAdmin** container image on **Debian 13 (`trixie`)*
 | Last verified build (UTC) | `2026-11-30` |
 | Published multi-arch digest | `dgcosenza/phpmyadmin@sha256:bc1befe8bdd4ea89eedbd19067955f45cd1e66037fb41906f3c61d2e7bbe68cb` |
 | GHCR mirror | `ghcr.io/dgcosenza/phpmyadmin@sha256:bc1befe8bdd4ea89eedbd19067955f45cd1e66037fb41906f3c61d2e7bbe68cb` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/phpmyadmin@sha256:bc1befe8bdd4ea89eedbd19067955f45cd1e66037fb41906f3c61d2e7bbe68cb` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (47 upstream-unfixed) |
 
