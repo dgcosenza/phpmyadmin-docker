@@ -22,8 +22,7 @@ Maintained by **Daniel G. Cosenza from FNX Labs**.
   - Official phpMyAdmin 5.2.3 release (https://github.com/phpmyadmin/phpmyadmin/releases/tag/RELEASE_5_2_3).
   - phpMyAdmin release 5.2.3
 - Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (50 upstream-unfixed).
-- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/phpmyadmin@sha256:9ebb3dbddb354ca4b2cafcfd05a671f5f06bed72dae920463974acface0e6509` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
-
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/phpmyadmin@sha256:61e37955e21ec279cf255a6b38d47e7f10d058034c0f888016352e05eb1c2c9c` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
 ---
 
 ## [5.2.3] — 2026-11-30
