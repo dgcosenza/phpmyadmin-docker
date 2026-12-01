@@ -33,7 +33,7 @@ A hardened, multi-arch **phpMyAdmin** container image on **Debian 13 (`trixie`)*
 
 - **Docker Hub:** [`dgcosenza/phpmyadmin`](https://hub.docker.com/r/dgcosenza/phpmyadmin)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/phpmyadmin`](https://github.com/dgcosenza/phpmyadmin-docker/pkgs/container/phpmyadmin) (identical signed multi-arch digest)
-- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/phpmyadmin`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/phpmyadmin`](https://gitlab.com/dgcosenza/containers/container_registry/13089910) (identical signed digest)
 - **Source Repository:** [`dgcosenza/phpmyadmin-docker`](https://github.com/dgcosenza/phpmyadmin-docker)
 - **Upstream Application:** [`phpmyadmin/phpmyadmin`](https://github.com/phpmyadmin/phpmyadmin) (`GPL-2.0-only`)
 
@@ -68,7 +68,7 @@ A hardened, multi-arch **phpMyAdmin** container image on **Debian 13 (`trixie`)*
 
 ## Supported Tags & Tag Policy
 
-Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/phpmyadmin`) and **GHCR** (`ghcr.io/dgcosenza/phpmyadmin`), accompanied by an automated signed [GitHub Release](https://github.com/dgcosenza/phpmyadmin-docker/releases):
+Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/phpmyadmin`), **GHCR** (`ghcr.io/dgcosenza/phpmyadmin`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/phpmyadmin`), accompanied by an automated signed [GitHub Release](https://github.com/dgcosenza/phpmyadmin-docker/releases):
 
 | Tag | Policy | Description |
 | --- | --- | --- |
@@ -83,6 +83,8 @@ Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/php
 image: dgcosenza/phpmyadmin:latest@sha256:<digest>
 # or via GitHub Container Registry (identical digest):
 image: ghcr.io/dgcosenza/phpmyadmin:latest@sha256:<digest>
+# or via GitLab Container Registry (identical digest):
+image: registry.gitlab.com/dgcosenza/containers/phpmyadmin:latest@sha256:<digest>
 ```
 
 ---
@@ -212,7 +214,7 @@ This image is a direct drop-in replacement for `phpmyadmin:latest`:
 
 ## Supply-Chain Verification
 
-Every published digest (multi-arch index and per-architecture manifests) on both Docker Hub and GHCR is keyless-signed with **Sigstore Cosign** (GitHub OIDC), attested with **SPDX** and **CycloneDX** SBOMs, and backed by **SLSA Build L3** provenance (`actions/attest-build-provenance`).
+Every published digest (multi-arch index and per-architecture manifests) across Docker Hub, GHCR, and GitLab Container Registry is keyless-signed with **Sigstore Cosign** (GitHub OIDC), attested with **SPDX** and **CycloneDX** SBOMs, and backed by **SLSA Build L3** provenance (`actions/attest-build-provenance`).
 
 ### Verify image signature with Cosign
 
@@ -227,6 +229,12 @@ cosign verify \
   --certificate-identity-regexp="^https://github\.com/dgcosenza/phpmyadmin-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
   dgcosenza/phpmyadmin:latest
+
+# Or against GitLab Container Registry (identical digest):
+cosign verify \
+  --certificate-identity-regexp="^https://github\.com/dgcosenza/phpmyadmin-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
+  --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
+  registry.gitlab.com/dgcosenza/containers/phpmyadmin:latest
 ```
 
 ### Verify SPDX / CycloneDX SBOM attestations
@@ -275,7 +283,7 @@ docker buildx build --platform linux/amd64 --load \
 1. **Preflight & upstream check:** Runs public-content checks, **Hadolint**, and **Gitleaks**; queries the authenticated GitHub API (`phpmyadmin/phpmyadmin`) and Docker Hub (`library/php` `8.3.x-apache-trixie`, `library/composer`) for digest-pinned base images, emitting `upstream-changes.md`.
 2. **Multi-arch no-cache rebuild:** Rebuilds natively on `linux/amd64` and `linux/arm64` runners with `--no-cache` on schedule, upgrades Debian 13 packages, verifies the phpMyAdmin tarball via SHA-256 + GPG (`3D06A59ECE730EB71B511C17CE752F178259BD92`), and refreshes production Composer dependencies in a discarded stage.
 3. **Smoke, Dive & vulnerability gates:** Runs [`tests/smoke.sh`](https://github.com/dgcosenza/phpmyadmin-docker/blob/main/tests/smoke.sh) natively on both architectures, enforces the **Dive** efficiency gate (`>= 95%`), generates **Syft** SPDX + CycloneDX SBOMs per arch, and gates publication on **0 fixable findings of any severity** in both **Trivy** and **Grype** (scanning the SPDX SBOM).
-4. **Dual-registry publish & supply-chain signing:** Assembles the multi-arch OCI manifest index on **GHCR** (`ghcr.io/dgcosenza/phpmyadmin`) and mirrors the identical digest to **Docker Hub** (`dgcosenza/phpmyadmin`) with tags `latest`, `<version>`, `<version>-<YYYYMMDD>`, and `sha-<short>`; signs every digest and attaches SPDX/CycloneDX SBOM attestations via **Cosign** keyless OIDC; emits **SLSA Build L3** provenance; and publishes a signed **GitHub Release** with checksums and SBOMs.
+4. **Multi-registry publish & supply-chain signing:** Assembles the multi-arch OCI manifest index on **GHCR** (`ghcr.io/dgcosenza/phpmyadmin`) and mirrors the identical digest to **Docker Hub** (`dgcosenza/phpmyadmin`) and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/phpmyadmin`) with tags `latest`, `<version>`, `<version>-<YYYYMMDD>`, and `sha-<short>`; signs every digest and attaches SPDX/CycloneDX SBOM attestations via **Cosign** keyless OIDC; emits **SLSA Build L3** provenance; and publishes a signed **GitHub Release** with checksums and SBOMs.
 5. **Automated documentation sync:** Commits updated `versions.json`, the README `Current Versions` block, and a dated `CHANGELOG.md` entry via `github-actions[bot]` (`[skip ci]`, validated by `public-check.sh`), then syncs the Docker Hub overview and short description.
 6. **Failure alerting:** Opens or updates a single GitHub issue labeled `ci-failure` on any `main` or scheduled failure, and auto-closes it on the next green run.
 

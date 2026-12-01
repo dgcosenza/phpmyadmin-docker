@@ -3,8 +3,8 @@
 # Upstream: https://www.phpmyadmin.net/ / https://github.com/phpmyadmin/docker
 # Maintainer: Daniel G. Cosenza from FNX Labs
 
-ARG PHP_BASE=php:8.3.37-apache-trixie@sha256:fb5e44981a84757b95cd29440f534509f42a9766382c8c83bfd404924a62379b
-ARG COMPOSER_BASE=composer:2@sha256:0049ce90b432795bf413a738b073963ada1a689e1a8708104684baafe94586ec
+ARG PHP_BASE=php:8.3.37-apache-trixie@sha256:28e8ffe3a7265b554113c252d42f1367edcc7f2d4d925f87c31b8529e1e58fcd
+ARG COMPOSER_BASE=composer:2@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365
 ARG PHP_VERSION=8.3.37
 ARG PMA_VERSION=5.2.3
 # Official phpMyAdmin release signing key (Isaac Bennetch)
