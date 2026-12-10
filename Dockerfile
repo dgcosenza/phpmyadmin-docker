@@ -134,30 +134,11 @@ RUN set -eux; \
     chmod 1777 /var/www/html/tmp
 
 # ---- Stage 3: Minimal runtime image ----
-FROM base AS runtime
+FROM base AS runtime-root
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-ARG PHP_VERSION
 ARG PMA_VERSION
-ARG IMAGE_CREATED
-ARG IMAGE_REVISION
-ARG IMAGE_SOURCE
-
-LABEL org.opencontainers.image.title="phpMyAdmin on Debian 13 (trixie)" \
-      org.opencontainers.image.description="Hardened phpMyAdmin container image on Debian 13 (trixie) with PHP 8.3, Apache, GPG-verified upstream release, and patched Composer dependencies, maintained by Daniel G. Cosenza from FNX Labs." \
-      org.opencontainers.image.version="${PMA_VERSION}" \
-      org.opencontainers.image.revision="${IMAGE_REVISION}" \
-      org.opencontainers.image.created="${IMAGE_CREATED}" \
-      org.opencontainers.image.url="https://hub.docker.com/r/dgcosenza/phpmyadmin" \
-      org.opencontainers.image.source="${IMAGE_SOURCE}" \
-      org.opencontainers.image.documentation="${IMAGE_SOURCE}#readme" \
-      org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" \
-      org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" \
-      org.opencontainers.image.licenses="GPL-2.0-only AND MIT" \
-      org.opencontainers.image.base.name="php:${PHP_VERSION}-apache-trixie" \
-      io.github.dgcosenza.phpmyadmin.version="${PMA_VERSION}" \
-      io.github.dgcosenza.phpmyadmin.php="${PHP_VERSION}"
 
 ENV PMA_SSL_DIR=/etc/phpmyadmin/ssl \
     MAX_EXECUTION_TIME=600 \
@@ -203,6 +184,33 @@ COPY --chown=www-data:www-data config.inc.php /etc/phpmyadmin/config.inc.php
 COPY --chown=www-data:www-data helpers.php /etc/phpmyadmin/helpers.php
 COPY --chmod=0755 docker-entrypoint.sh /docker-entrypoint.sh
 
+# ---- Final stage: flattened rootfs (zero base-upgrade waste in Dive) ----
+FROM scratch AS runtime
+
+ARG PHP_VERSION
+ARG PMA_VERSION
+ARG IMAGE_CREATED
+ARG IMAGE_REVISION
+ARG IMAGE_SOURCE
+
+# hadolint ignore=DL3067
+COPY --from=runtime-root / /
+
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+    PHP_INI_DIR=/usr/local/etc/php \
+    APACHE_CONFDIR=/etc/apache2 \
+    APACHE_ENVVARS=/etc/apache2/envvars \
+    PHP_VERSION="${PHP_VERSION}" \
+    PMA_SSL_DIR=/etc/phpmyadmin/ssl \
+    MAX_EXECUTION_TIME=600 \
+    MEMORY_LIMIT=512M \
+    UPLOAD_LIMIT=2048K \
+    TZ=UTC \
+    SESSION_SAVE_PATH=/sessions \
+    VERSION="${PMA_VERSION}"
+
+WORKDIR /var/www/html
+STOPSIGNAL SIGWINCH
 EXPOSE 80
 
 ENTRYPOINT ["/docker-entrypoint.sh"]
@@ -210,3 +218,18 @@ CMD ["apache2-foreground"]
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
     CMD ["curl", "-fsS", "http://127.0.0.1:80/"]
+
+LABEL org.opencontainers.image.title="phpMyAdmin on Debian 13 (trixie)" \
+      org.opencontainers.image.description="Hardened phpMyAdmin container image on Debian 13 (trixie) with PHP 8.3, Apache, GPG-verified upstream release, and patched Composer dependencies, maintained by Daniel G. Cosenza from FNX Labs." \
+      org.opencontainers.image.version="${PMA_VERSION}" \
+      org.opencontainers.image.revision="${IMAGE_REVISION}" \
+      org.opencontainers.image.created="${IMAGE_CREATED}" \
+      org.opencontainers.image.url="https://hub.docker.com/r/dgcosenza/phpmyadmin" \
+      org.opencontainers.image.source="${IMAGE_SOURCE}" \
+      org.opencontainers.image.documentation="${IMAGE_SOURCE}#readme" \
+      org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" \
+      org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" \
+      org.opencontainers.image.licenses="GPL-2.0-only AND MIT" \
+      org.opencontainers.image.base.name="php:${PHP_VERSION}-apache-trixie" \
+      io.github.dgcosenza.phpmyadmin.version="${PMA_VERSION}" \
+      io.github.dgcosenza.phpmyadmin.php="${PHP_VERSION}"
