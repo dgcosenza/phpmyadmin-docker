@@ -53,8 +53,8 @@ done
 
 echo "Verifying HTTP response renders phpMyAdmin login page without PHP errors..."
 BODY="$(docker exec "${CONTAINER_NAME}" curl -fsS http://127.0.0.1:80/)"
-echo "${BODY}" | grep -qi "phpMyAdmin"
-if echo "${BODY}" | grep -qiE "Fatal error|Parse error|Uncaught Error"; then
+grep -qi "phpMyAdmin" <<< "${BODY}"
+if echo "${BODY}" | grep -iE "Fatal error|Parse error|Uncaught Error" >/dev/null; then
     echo "ERROR: PHP fatal/parse error detected in HTML output"
     exit 1
 fi
@@ -62,7 +62,7 @@ echo "OK: phpMyAdmin web UI responds cleanly"
 
 echo "Verifying expose_php is Off (no X-Powered-By PHP header)..."
 HEADERS="$(docker exec "${CONTAINER_NAME}" curl -fsSI http://127.0.0.1:80/)"
-if echo "${HEADERS}" | grep -qi "X-Powered-By:.*PHP"; then
+if grep -qi "X-Powered-By:.*PHP" <<< "${HEADERS}"; then
     echo "ERROR: X-Powered-By header still exposes PHP version"
     exit 1
 fi
