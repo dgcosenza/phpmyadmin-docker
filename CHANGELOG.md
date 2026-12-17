@@ -10,6 +10,22 @@ Maintained by **Daniel G. Cosenza from FNX Labs**.
 
 <!-- changelog:auto -->
 
+## [5.2.3] — 2026-12-17
+
+### Automated Daily Build
+- Verified components: phpMyAdmin `5.2.3 (GPG-verified + Composer security-patched)`, PHP + Apache `php:8.3.37-apache-trixie`, Base OS `Debian 13.8 (trixie)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - **phpMyAdmin:** `5.2.3` -> `5.2.3`
+  - **PHP (Debian 13 Apache):** `8.3.37` -> `8.3.37`
+  - **Upstream version changed:** `no`
+  - Official phpMyAdmin 5.2.3 release (https://github.com/phpmyadmin/phpmyadmin/releases/tag/RELEASE_5_2_3).
+  - phpMyAdmin release 5.2.3
+- CVEs resolved since previous scan: `CVE-2026-143188`, `CVE-2026-143230`, `CVE-2026-143240`, `CVE-2026-143286`, `CVE-2026-143470`, `CVE-2026-143471`, `CVE-2026-143483`, `CVE-2026-143506`, `CVE-2026-143579`, `CVE-2026-143633`, `CVE-2026-143661`, `CVE-2026-143763`, `CVE-2026-145924`, `CVE-2026-145925`, `CVE-2026-98364`.
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/phpmyadmin@sha256:b8b8f0f0f77cd361905265e1eae26b66194923c04e91a151d159f97d2e6257d9` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [5.2.3] — 2026-12-16
 
 ### Automated Daily Build
