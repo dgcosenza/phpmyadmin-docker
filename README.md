@@ -46,21 +46,21 @@ A hardened, multi-arch **phpMyAdmin** container image on **Debian 13 (`trixie`)*
 | Component | Resolved Version |
 | --- | --- |
 | phpMyAdmin | `5.2.3 (GPG-verified + Composer security-patched)` |
-| PHP + Apache | `php:8.3.37-apache-trixie` |
+| PHP + Apache | `php:8.3.38-apache-trixie` |
 | Base OS | `Debian 13.8 (trixie)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 194.0 MB, arm64: 589.8 MB` |
-| Last verified build (UTC) | `2026-12-17` |
-| Published multi-arch digest | `dgcosenza/phpmyadmin@sha256:b8b8f0f0f77cd361905265e1eae26b66194923c04e91a151d159f97d2e6257d9` |
-| GHCR mirror | `ghcr.io/dgcosenza/phpmyadmin@sha256:b8b8f0f0f77cd361905265e1eae26b66194923c04e91a151d159f97d2e6257d9` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/phpmyadmin@sha256:b8b8f0f0f77cd361905265e1eae26b66194923c04e91a151d159f97d2e6257d9` |
+| Last verified build (UTC) | `2026-12-18` |
+| Published multi-arch digest | `dgcosenza/phpmyadmin@sha256:002db889ffaa9f310427dac62f6c34cb3711b8653683e56fbc24d63429ffeade` |
+| GHCR mirror | `ghcr.io/dgcosenza/phpmyadmin@sha256:002db889ffaa9f310427dac62f6c34cb3711b8653683e56fbc24d63429ffeade` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/phpmyadmin@sha256:002db889ffaa9f310427dac62f6c34cb3711b8653683e56fbc24d63429ffeade` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (58 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (62 upstream-unfixed) |
 
 **Recent upstream changes:**
 - **phpMyAdmin:** `5.2.3` -> `5.2.3`
-- **PHP (Debian 13 Apache):** `8.3.37` -> `8.3.37`
-- **Upstream version changed:** `no`
+- **PHP (Debian 13 Apache):** `8.3.37` -> `8.3.38`
+- **Upstream version changed:** `yes`
 - Official phpMyAdmin 5.2.3 release (https://github.com/phpmyadmin/phpmyadmin/releases/tag/RELEASE_5_2_3).
 - phpMyAdmin release 5.2.3
 <!-- versions:end -->
