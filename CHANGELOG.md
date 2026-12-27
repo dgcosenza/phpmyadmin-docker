@@ -10,6 +10,22 @@ Maintained by **Daniel G. Cosenza from FNX Labs**.
 
 <!-- changelog:auto -->
 
+## [5.2.3] — 2026-12-27
+
+### Automated Daily Build
+- Verified components: phpMyAdmin `5.2.3 (GPG-verified + Composer security-patched)`, PHP + Apache `php:8.3.38-apache-trixie`, Base OS `Debian 13.8 (trixie)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - **phpMyAdmin:** `5.2.3` -> `5.2.3`
+  - **PHP (Debian 13 Apache):** `8.3.38` -> `8.3.38`
+  - **Upstream version changed:** `no`
+  - Official phpMyAdmin 5.2.3 release (https://github.com/phpmyadmin/phpmyadmin/releases/tag/RELEASE_5_2_3).
+  - phpMyAdmin release 5.2.3
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (119 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/phpmyadmin@sha256:23b4d7707731284e00cabad8dca2fc0c18bbb558eff627ec23cb3146d1e8fb30` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [5.2.3] — 2026-12-26
 
 ### Automated Daily Build
