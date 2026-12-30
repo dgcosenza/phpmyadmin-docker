@@ -51,12 +51,12 @@ A hardened, multi-arch **phpMyAdmin** container image on **Debian 13 (`trixie`)*
 | Base OS | `Debian 13.8 (trixie)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 194.1 MB, arm64: 589.8 MB` |
-| Last verified build (UTC) | `2026-12-29` |
-| Published multi-arch digest | `dgcosenza/phpmyadmin@sha256:bf096af71e1bc8841fdc546dad1421463d32bbed61ddfe4fbfa6d85436d15bae` |
-| GHCR mirror | `ghcr.io/dgcosenza/phpmyadmin@sha256:bf096af71e1bc8841fdc546dad1421463d32bbed61ddfe4fbfa6d85436d15bae` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/phpmyadmin@sha256:bf096af71e1bc8841fdc546dad1421463d32bbed61ddfe4fbfa6d85436d15bae` |
+| Last verified build (UTC) | `2026-12-30` |
+| Published multi-arch digest | `dgcosenza/phpmyadmin@sha256:99925514fe0d24d5616f2652673ae56a8e16df0b447ad07fe0a8b0538ba85b7d` |
+| GHCR mirror | `ghcr.io/dgcosenza/phpmyadmin@sha256:99925514fe0d24d5616f2652673ae56a8e16df0b447ad07fe0a8b0538ba85b7d` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/phpmyadmin@sha256:99925514fe0d24d5616f2652673ae56a8e16df0b447ad07fe0a8b0538ba85b7d` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (155 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (151 upstream-unfixed) |
 
 **Recent upstream changes:**
 - **phpMyAdmin:** `5.2.3` -> `5.2.3`

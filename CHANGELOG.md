@@ -10,6 +10,22 @@ Maintained by **Daniel G. Cosenza from FNX Labs**.
 
 <!-- changelog:auto -->
 
+## [5.2.3] — 2026-12-30
+
+### Automated Daily Build
+- Verified components: phpMyAdmin `5.2.3 (GPG-verified + Composer security-patched)`, PHP + Apache `php:8.3.38-apache-trixie`, Base OS `Debian 13.8 (trixie)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - **phpMyAdmin:** `5.2.3` -> `5.2.3`
+  - **PHP (Debian 13 Apache):** `8.3.38` -> `8.3.38`
+  - **Upstream version changed:** `no`
+  - Official phpMyAdmin 5.2.3 release (https://github.com/phpmyadmin/phpmyadmin/releases/tag/RELEASE_5_2_3).
+  - phpMyAdmin release 5.2.3
+- CVEs resolved since previous scan: `CVE-2026-146331`, `CVE-2026-146370`, `CVE-2026-146373`, `CVE-2026-146390`, `CVE-2026-146394`, `CVE-2026-156739`, `CVE-2026-156755`, `CVE-2026-157367`, `CVE-2026-157400`, `CVE-2026-157480`, `CVE-2026-157481`, `CVE-2026-157490`, `CVE-2026-157494`, `CVE-2026-157495`, `CVE-2026-157503`, `CVE-2026-157508`, `CVE-2026-157513`, `CVE-2026-157529`, `CVE-2026-157530`, `CVE-2026-157545`, `CVE-2026-157552`, `CVE-2026-157566`, `CVE-2026-157576`, `CVE-2026-157585`, `CVE-2026-157594`, `CVE-2026-157596`, `CVE-2026-157599`, `CVE-2026-157606`, `CVE-2026-157638`, `CVE-2026-157639`, `CVE-2026-157643`, `CVE-2026-157659`, `CVE-2026-157664`, `CVE-2026-157680`.
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/phpmyadmin@sha256:99925514fe0d24d5616f2652673ae56a8e16df0b447ad07fe0a8b0538ba85b7d` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [5.2.3] — 2026-12-29
 
 ### Automated Daily Build
