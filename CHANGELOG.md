@@ -10,6 +10,22 @@ Maintained by **Daniel G. Cosenza from FNX Labs**.
 
 <!-- changelog:auto -->
 
+## [5.2.3] — 2026-12-31
+
+### Automated Daily Build
+- Verified components: phpMyAdmin `5.2.3 (GPG-verified + Composer security-patched)`, PHP + Apache `php:8.3.38-apache-trixie`, Base OS `Debian 13.8 (trixie)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream changes:
+  - **phpMyAdmin:** `5.2.3` -> `5.2.3`
+  - **PHP (Debian 13 Apache):** `8.3.38` -> `8.3.38`
+  - **Upstream version changed:** `no`
+  - Official phpMyAdmin 5.2.3 release (https://github.com/phpmyadmin/phpmyadmin/releases/tag/RELEASE_5_2_3).
+  - phpMyAdmin release 5.2.3
+- CVEs resolved since previous scan: `CVE-2026-139120`, `CVE-2026-146025`, `CVE-2026-146101`, `CVE-2026-146151`, `CVE-2026-146163`, `CVE-2026-146167`, `CVE-2026-146212`, `CVE-2026-146214`, `CVE-2026-146271`, `CVE-2026-146272`, `CVE-2026-146275`, `CVE-2026-146294`, `CVE-2026-146295`, `CVE-2026-146325`, `CVE-2026-146326`, `CVE-2026-146329`, `CVE-2026-146330`, `CVE-2026-146336`, `CVE-2026-146339`, `CVE-2026-146340`, `CVE-2026-146341`, `CVE-2026-146342`, `CVE-2026-146343`, `CVE-2026-146346`, `CVE-2026-146369`, `CVE-2026-146371`, `CVE-2026-146372`, `CVE-2026-146376`, `CVE-2026-146383`, `CVE-2026-146384`, `CVE-2026-146388`, `CVE-2026-146391`, `CVE-2026-156717`, `CVE-2026-156756`, `CVE-2026-157363`, `CVE-2026-157373`, `CVE-2026-157377`, `CVE-2026-157378`, `CVE-2026-157384`, `CVE-2026-157385`, `CVE-2026-157425`, `CVE-2026-157440`, `CVE-2026-157441`, `CVE-2026-157453`, `CVE-2026-157454`, `CVE-2026-157455`, `CVE-2026-157469`, `CVE-2026-157492`, `CVE-2026-157541`, `CVE-2026-157551`, `CVE-2026-157561`, `CVE-2026-157562`, `CVE-2026-157572`, `CVE-2026-157574`, `CVE-2026-157597`, `CVE-2026-157598`, `CVE-2026-157603`, `CVE-2026-157612`, `CVE-2026-157642`, `CVE-2026-157650`, `CVE-2026-157678`, `CVE-2026-157697`, `CVE-2026-157840`, `CVE-2026-161656`.
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/phpmyadmin@sha256:7ca5a0a3d2f0d318c0d546ba548a17e35a5e216c8632924448f8f3a71c8769be` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [5.2.3] — 2026-12-30
 
 ### Automated Daily Build
