@@ -1,4 +1,4 @@
-# phpMyAdmin on Debian 13 (trixie) — Hardened Container Image
+# phpMyAdmin on Debian 13 (trixie) - Hardened Container Image
 
 [![Daily CI](https://github.com/dgcosenza/phpmyadmin-docker/actions/workflows/daily.yml/badge.svg)](https://github.com/dgcosenza/phpmyadmin-docker/actions/workflows/daily.yml)
 [![OpenSSF Scorecard Workflow](https://github.com/dgcosenza/phpmyadmin-docker/actions/workflows/scorecard.yml/badge.svg)](https://github.com/dgcosenza/phpmyadmin-docker/actions/workflows/scorecard.yml)
@@ -30,6 +30,8 @@
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/phpmyadmin-docker?logo=github)](https://github.com/dgcosenza/phpmyadmin-docker/issues)
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
 [![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
+
+> **What it is for (Databases & Caches):** Web-based administration interface for browsing tables, running SQL queries, managing users, and importing/exporting MySQL and MariaDB databases.
 
 A hardened, multi-arch **phpMyAdmin** container image on **Debian 13 (`trixie`)** with **PHP 8.3** and Apache, built from the official SHA-256 and GPG-verified upstream release tarball with Composer vendor dependencies refreshed daily to eliminate fixable CVEs, maintained by **Daniel G. Cosenza from FNX Labs**.
 
@@ -79,7 +81,7 @@ Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/php
 | `<version>` (e.g. `5.2.3`) | Moving | Latest verified Debian 13 security rebuild of that phpMyAdmin release. |
 | `latest` | Moving | Latest verified daily phpMyAdmin build. |
 
-**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays - see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 
 **Production pinning:** Pin by immutable registry digest rather than an unpinned moving tag:
 
@@ -172,18 +174,18 @@ Full drop-in parity with the official `phpmyadmin` Docker image:
 
 | Variable | Description | Default |
 | --- | --- | --- |
-| `PMA_HOST` | Hostname or IP of the MySQL/MariaDB server (`*_FILE` supported) | — |
-| `PMA_HOSTS` | Comma-separated list of database hosts (`*_FILE` supported) | — |
+| `PMA_HOST` | Hostname or IP of the MySQL/MariaDB server (`*_FILE` supported) | - |
+| `PMA_HOSTS` | Comma-separated list of database hosts (`*_FILE` supported) | - |
 | `PMA_PORT` | Database server port | `3306` |
 | `PMA_ARBITRARY` | Set to `1` to allow entering an arbitrary server at login | `0` |
-| `PMA_USER` / `PMA_PASSWORD` | Fixed login credentials (`*_FILE` supported) | — |
-| `PMA_ABSOLUTE_URI` | Public URL when running behind a reverse proxy | — |
+| `PMA_USER` / `PMA_PASSWORD` | Fixed login credentials (`*_FILE` supported) | - |
+| `PMA_ABSOLUTE_URI` | Public URL when running behind a reverse proxy | - |
 | `UPLOAD_LIMIT` | PHP `upload_max_filesize` and `post_max_size` | `2048K` |
 | `MEMORY_LIMIT` | PHP memory limit | `512M` |
 | `MAX_EXECUTION_TIME` | PHP script timeout in seconds | `600` |
 | `TZ` | PHP `date.timezone` | `UTC` |
 | `APACHE_PORT` | Override Apache listen port (e.g. `8080` for fully rootless `--user 33:33`) | `80` |
-| `PMA_CONFIG_BASE64` / `PMA_USER_CONFIG_BASE64` | Base64-encoded config overrides | — |
+| `PMA_CONFIG_BASE64` / `PMA_USER_CONFIG_BASE64` | Base64-encoded config overrides | - |
 
 ### Volumes, Ports, and Privileges
 
@@ -306,8 +308,8 @@ docker buildx build --platform linux/amd64 --load \
 
 This repository follows a clear packaging-vs-upstream license split:
 
-- **Container packaging, configuration helpers, CI workflows, and documentation (`packaging: MIT`):** Licensed under the [MIT License](https://github.com/dgcosenza/phpmyadmin-docker/blob/main/LICENSE) — copyright **Daniel G. Cosenza from FNX Labs**.
-- **Bundled upstream software — phpMyAdmin (`upstream: GPL-2.0-only`):** Copyright the phpMyAdmin developers — licensed under the [GNU General Public License v2.0](https://github.com/phpmyadmin/phpmyadmin/blob/master/LICENSE).
+- **Container packaging, configuration helpers, CI workflows, and documentation (`packaging: MIT`):** Licensed under the [MIT License](https://github.com/dgcosenza/phpmyadmin-docker/blob/main/LICENSE) - copyright **Daniel G. Cosenza from FNX Labs**.
+- **Bundled upstream software - phpMyAdmin (`upstream: GPL-2.0-only`):** Copyright the phpMyAdmin developers - licensed under the [GNU General Public License v2.0](https://github.com/phpmyadmin/phpmyadmin/blob/master/LICENSE).
 
 Full third-party notices are maintained in [`THIRD-PARTY-NOTICES.md`](https://github.com/dgcosenza/phpmyadmin-docker/blob/main/THIRD-PARTY-NOTICES.md). Release history is maintained in [`CHANGELOG.md`](https://github.com/dgcosenza/phpmyadmin-docker/blob/main/CHANGELOG.md).
 
